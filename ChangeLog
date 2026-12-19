@@ -1,3 +1,11 @@
+2026.12.19, v13.0.5
+
+feature:
+- 69c9bef redrun: eslint-plugin-putout v32.0.1
+- 4668864 redrun: envir v4.0.0
+- f02b9ff redrun: supertape v13.2.0
+- f4d182d redrun: eslint-plugin-n: drop
+
 2026.03.22, v13.0.4
 
 fix:
