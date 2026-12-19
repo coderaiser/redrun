@@ -1,12 +1,10 @@
 #!/usr/bin/env node
 
-import path, {dirname} from 'node:path';
-import {fileURLToPath} from 'node:url';
+import path from 'node:path';
 import process from 'node:process';
 import fs from 'node:fs';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = import.meta.dirname;
 const filename = path.join(__dirname, '..', 'shell/redrun-completion.sh');
 const read = fs.createReadStream(filename);
 const write = process.stdout;

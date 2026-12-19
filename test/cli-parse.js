@@ -125,10 +125,9 @@ test('cli-parse: series calm: linux', async (t) => {
         calm: false,
     };
     
-    t.deepEqual(result, expected, 'should build cmd object with "true"');
-    
     os.platform = platform;
     
+    t.deepEqual(result, expected, 'should build cmd object with "true"');
     t.end();
 });
 
@@ -155,10 +154,9 @@ test('cli-parse: parallel calm: windows', async (t) => {
         calm: false,
     };
     
-    t.deepEqual(result, expected, 'should build cmd object with "exit 0"');
-    
     os.platform = platform;
     
+    t.deepEqual(result, expected, 'should build cmd object with "exit 0"');
     t.end();
 });
 
@@ -179,10 +177,9 @@ test('cli-parse: --calm: linux', async (t) => {
         calm: true,
     };
     
-    t.deepEqual(result, expected, 'should build cmd object with "exit 0"');
-    
     os.platform = platform;
     
+    t.deepEqual(result, expected, 'should build cmd object with "exit 0"');
     t.end();
 });
 
