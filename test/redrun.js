@@ -125,6 +125,37 @@ test('script name is a part of the command', async (t) => {
     t.end();
 });
 
+test('infinite loop: redrun: two scripts', async (t) => {
+    const result = await redrun('a', {
+        a: 'redrun b',
+        b: 'redrun a',
+    });
+    
+    t.equal(result, 'echo "Inifinite loop detected: a -> b -> a"');
+    t.end();
+});
+
+test('infinite loop: redrun: three scripts', async (t) => {
+    const result = await redrun('a', {
+        a: 'redrun b',
+        b: 'redrun c',
+        c: 'redrun a',
+    });
+    
+    t.equal(result, 'echo "Inifinite loop detected: a -> b -> c -> a"');
+    t.end();
+});
+
+test('infinite loop: redrun: same script twice is not a loop', async (t) => {
+    const result = await redrun('a', {
+        a: 'redrun b && redrun b',
+        b: 'echo b',
+    });
+    
+    t.equal(result, 'echo b && echo b');
+    t.end();
+});
+
 test('similar name', async (t) => {
     const cmd = 'redrun.js two';
     const result = await redrun('one', {
