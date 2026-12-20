@@ -103,6 +103,28 @@ test('infinite loop: more steps', async (t) => {
     t.end();
 });
 
+test('script name is a part of the name of other script', async (t) => {
+    const result = await redrun('check', {
+        'lint': 'redrun lint:a && redrun lint:b',
+        'lint:a': 'one',
+        'lint:b': 'two',
+        'check': 'redrun lint',
+    });
+    
+    t.equal(result, 'one && two');
+    t.end();
+});
+
+test('script name is a part of the command', async (t) => {
+    const result = await redrun('check', {
+        lint: 'eslint .',
+        check: 'redrun lint',
+    });
+    
+    t.equal(result, 'eslint .');
+    t.end();
+});
+
 test('similar name', async (t) => {
     const cmd = 'redrun.js two';
     const result = await redrun('one', {
