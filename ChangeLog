@@ -1,3 +1,13 @@
+2026.12.20, v13.1.0
+
+fix:
+- 0b77f86 redrun: infinite loop: detect mutual recursion
+- fc6aed6 redrun: infinite loop: compare script name as a word
+
+feature:
+- c480ac1 redrun: pyproject: split npm and pypi, references, .venv/bin
+- 76c5df2 redrun: pyproject.toml support, move logic from bin to lib/cli
+
 2026.12.19, v13.0.5
 
 feature:
