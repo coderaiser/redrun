@@ -9,7 +9,7 @@
 [CoverageURL]: https://coveralls.io/github/coderaiser/redrun?branch=master
 [CoverageIMGURL]: https://coveralls.io/repos/coderaiser/redrun/badge.svg?branch=master&service=github
 
-CLI tool to run multiple npm-scripts fast. Supports madly comfortable 🏎 [**Madrun**](https://github.com/coderaiser/madrun).
+CLI tool to run multiple npm-scripts fast. Works with `pyproject.toml` too. Supports madly comfortable 🏎 [**Madrun**](https://github.com/coderaiser/madrun).
 
 ![Redrun](https://github.com/coderaiser/redrun/raw/master/redrun.png "Redrun")
 
@@ -44,6 +44,20 @@ redrun-completion >> ~/.zshrc
 ```
 
 You may also pipe the output of redrun-completion to a file such as `/usr/local/etc/bash_completion.d/redrun` if you have a system that will read that file for you.
+
+# pyproject.toml
+
+When the nearest manifest is `pyproject.toml` (`package.json` wins when both are in the same directory), tasks are taken from [`tool.poe.tasks`](https://poethepoet.natn.io/tasks/index.html):
+
+```toml
+[tool.poe.tasks]
+test = "pytest"
+check = ["test", "ruff check"]
+```
+
+```sh
+redrun check
+```
 
 # How it works
 

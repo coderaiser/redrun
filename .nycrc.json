@@ -3,6 +3,7 @@
     "checkCoverage": true,
     "all": true,
     "exclude": [
+        "**/*.spec.*",
         "**/*.config.*",
         ".*",
         "bin",
